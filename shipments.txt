@@ -1,0 +1,3 @@
+SHIP1003|Books package|customer1|null|PENDING
+SHIP1001|clothes|masa|drive|IN_TRANSIT
+SHIP1002|clothes|masa|Driver1|DELIVERED

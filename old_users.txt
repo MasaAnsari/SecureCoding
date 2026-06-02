@@ -1,0 +1,4 @@
+masa|Ma@123|masa|CUST1001|07777777777|CUSTOMER|false|0
+disp 1|Disp@1|test|DISP1001|098765432q|DISPATCHER|false|0
+admin|Admin@123|System Admin|ADM1000|0000000000|ADMIN|false|0
+drive|Dri@123|driveer|DRIV1002|0982637398|DRIVER|false|0
