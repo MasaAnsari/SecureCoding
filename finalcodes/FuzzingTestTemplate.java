@@ -1,6 +1,11 @@
+package finalcodes;
+
 import com.code_intelligence.jazzer.api.FuzzedDataProvider;
 
-public class FuzzingTestTemplate {
+public final class FuzzingTestTemplate {
+
+    private FuzzingTestTemplate() {
+}
 
     public static void fuzzerTestOneInput(FuzzedDataProvider data) {
 
@@ -14,8 +19,7 @@ public class FuzzingTestTemplate {
             engine.login(username, password);
 
         } catch (Exception e) {
-
+            System.out.println("Operation failed.");
         }
     }
 }
-

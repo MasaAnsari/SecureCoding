@@ -1,6 +1,7 @@
-class Customer extends User {
+package finalcodes;
+class Driver extends User {
 
-    public Customer(String username,
+    public Driver(String username,
             String passwordHash,
             String name,
             String idNumber,
@@ -12,6 +13,6 @@ class Customer extends User {
                 name,
                 idNumber,
                 contactNumber,
-                UserRole.CUSTOMER);
+                UserRole.DRIVER);
     }
 }

@@ -1,3 +1,5 @@
+package finalcodes;
+
 class Admin extends User {
 
     public Admin(String username, String passwordHash) {

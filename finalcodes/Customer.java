@@ -1,6 +1,7 @@
-class Dispatcher extends User {
+package finalcodes;
+class Customer extends User {
 
-    public Dispatcher(String username,
+    public Customer(String username,
             String passwordHash,
             String name,
             String idNumber,
@@ -12,6 +13,6 @@ class Dispatcher extends User {
                 name,
                 idNumber,
                 contactNumber,
-                UserRole.DISPATCHER);
+                UserRole.CUSTOMER);
     }
 }

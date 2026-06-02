@@ -1,3 +1,5 @@
+package finalcodes;
+
 class Shipment {
 
     private static int idCounter = 1000;
@@ -9,9 +11,9 @@ class Shipment {
 
     private DeliveryStatus status;
 
-    public Shipment(String description, String customerUsername) {
+    public Shipment(final String description, final String customerUsername) {
 
-        this.trackingId = "SHIP" + (++idCounter);
+        this.trackingId = "SHIP" + +idCounter;
 
         this.description = description;
         this.customerUsername = customerUsername;
@@ -47,8 +49,8 @@ class Shipment {
                 idCounter = number;
             }
 
-        } catch (NumberFormatException e) {
-
+        } catch (Exception e) {
+            System.out.println("Operation failed.");
         }
     }
 

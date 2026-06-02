@@ -1,10 +1,14 @@
+package finalcodes;
 import java.util.Scanner;
-// import static org.junit.Assert.*;
-// import org.junit.Test;
 
-public class ShipTrack {
+
+public final class ShipTrack {
     private static ShipTrackEngine system = new ShipTrackEngine();
     private static Scanner scanner = new Scanner(System.in);
+
+
+    private ShipTrack() {
+}
 
     public static void main(String[] args) {
         System.out.println("=================================");
@@ -71,7 +75,7 @@ public class ShipTrack {
             System.out.println("Your ID: " + user.getIdNumber());
 
             if (user.getRole() == UserRole.ADMIN) {
-                adminPortal((Admin) user);
+                adminPortal();
             } else if (user.getRole() == UserRole.DISPATCHER) {
                 dispatcherPortal((Dispatcher) user);
             } else if (user.getRole() == UserRole.CUSTOMER) {
@@ -106,7 +110,7 @@ public class ShipTrack {
         }
     }
 
-    private static void adminPortal(Admin admin) {
+    private static void adminPortal() {
         while (true) {
             System.out.println("\n--- Admin Menu ---");
             System.out.println("1. Add Dispatcher");
@@ -119,7 +123,7 @@ public class ShipTrack {
 
             String option = readText("Option: ");
 
-            if (option.equals("7")) {
+            if ("7".equals(option)) {
                 system.writeLog("Admin logged out");
                 break;
             }
@@ -165,8 +169,8 @@ public class ShipTrack {
                     String target = readText("Username: ");
                     String lock = readText("1 = Lock, 2 = Unlock: ");
 
-                    if (lock.equals("1") || lock.equals("2")) {
-                        if (system.setUserLockStatus(target, lock.equals("1"))) {
+                    if ("1".equals(lock) || "2".equals(lock)) {
+                        if (system.setUserLockStatus(target, "1".equals(lock))) {
                             System.out.println("User updated.");
                         } else {
                             System.out.println("User not found.");
@@ -198,7 +202,7 @@ public class ShipTrack {
         String hashedPassword = system.hashPassword(password);
         User staff;
 
-        if (option.equals("1")) {
+        if ("1".equals(option)) {
             String generatedId = system.generateDispatcherId();
             staff = new Dispatcher(username, hashedPassword, name, generatedId, contact);
         } else {
@@ -222,7 +226,7 @@ public class ShipTrack {
 
             String option = readText("Option: ");
 
-            if (option.equals("4")) {
+            if ("4".equals(option)) {
                 system.writeLog("Dispatcher logged out");
                 break;
             }
@@ -308,7 +312,7 @@ public class ShipTrack {
 
             String option = readText("Option: ");
 
-            if (option.equals("4")) {
+            if ("4".equals(option)) {
                 system.writeLog("Customer logged out");
                 break;
             }
@@ -365,7 +369,7 @@ public class ShipTrack {
 
             String option = readText("Option: ");
 
-            if (option.equals("3")) {
+           if ("3".equals(option)) {
                 system.writeLog("Driver logged out");
                 break;
             }

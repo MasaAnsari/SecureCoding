@@ -1,6 +1,7 @@
-class Driver extends User {
+package finalcodes;
+class Dispatcher extends User {
 
-    public Driver(String username,
+    public Dispatcher(String username,
             String passwordHash,
             String name,
             String idNumber,
@@ -12,6 +13,6 @@ class Driver extends User {
                 name,
                 idNumber,
                 contactNumber,
-                UserRole.DRIVER);
+                UserRole.DISPATCHER);
     }
 }

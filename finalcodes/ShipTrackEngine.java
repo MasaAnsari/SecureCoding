@@ -1,3 +1,5 @@
+package finalcodes;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
@@ -15,9 +17,9 @@ public class ShipTrackEngine {
     private Map<String, User> users = new HashMap<>();
     private Map<String, Shipment> shipments = new HashMap<>();
 
-    private final String USERS_FILE = "users.txt";
-    private final String SHIPMENTS_FILE = "shipments.txt";
-    private final String LOG_FILE = "system_log.txt";
+    private static final String USERS_FILE = "users.txt";
+    private static final String SHIPMENTS_FILE = "shipments.txt";
+    private static final String LOG_FILE = "system_log.txt";
 
     private int minLength = 6;
     private int minUpper = 1;
@@ -55,16 +57,19 @@ public class ShipTrackEngine {
         try {
             if (idNumber.startsWith("CUST")) {
                 int number = Integer.parseInt(idNumber.replace("CUST", ""));
-                if (number > customerCounter)
+                if (number > customerCounter) {
                     customerCounter = number;
+                }
             } else if (idNumber.startsWith("DISP")) {
                 int number = Integer.parseInt(idNumber.replace("DISP", ""));
-                if (number > dispatcherCounter)
+                if (number > dispatcherCounter) {
                     dispatcherCounter = number;
+                }
             } else if (idNumber.startsWith("DRIV")) {
                 int number = Integer.parseInt(idNumber.replace("DRIV", ""));
-                if (number > driverCounter)
+                if (number > driverCounter) {
                     driverCounter = number;
+                }
             }
         } catch (NumberFormatException e) {
             writeLog("Invalid saved user ID ignored: " + idNumber);
@@ -244,7 +249,7 @@ public class ShipTrackEngine {
                     String customerUsername = data[2];
                     String assignedDriver = data[3];
 
-                    if (assignedDriver.equals("null")) {
+                    if ("null".equals(assignedDriver))  {
                         assignedDriver = null;
                     }
 
